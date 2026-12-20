@@ -8,7 +8,7 @@ Scout an FRC match on a phone or tablet and scan the result into a spreadsheet. 
 
 1. Open the app on a scouting device while online. Under **Edit Config**, use **Download Config** before replacing an existing setup.
 2. Try the default form or use **Upload Config** with your team's JSON file. Use **Copy Column Names** to prepare a blank sheet.
-3. Enter a practice match, fill the required fields and tap **Commit**. Scan the QR code into the first cell of an empty row. With the default tab separator, check that each value lands under the expected heading.
+3. Enter a practice match, fill the required fields and tap **Commit** to download the match as a CSV file. To use a QR code instead, tap **Show QR Code** and scan it into the first cell of an empty row. With the default tab separator, check that each value lands under the expected heading.
 4. Confirm the row arrived before you reset the form. Check which pre-match values carried over.
 5. Before an event, reload offline and repeat the scan on every device. Save a separate copy of the configuration. It does not contain match results.
 

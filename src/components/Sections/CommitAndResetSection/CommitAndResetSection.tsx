@@ -2,6 +2,7 @@ import { QRModal } from '@/components/QR';
 import { useMemo } from 'react';
 import { useQRScoutState } from '../../../store/store';
 import { Section } from '../../core/Section';
+import { CommitButton } from './CommitButton';
 import { ResetButton } from './ResetButton';
 
 export function CommitAndResetSection() {
@@ -24,6 +25,7 @@ export function CommitAndResetSection() {
 
   return (
     <Section>
+      <CommitButton disabled={missingRequiredFields} />
       <QRModal disabled={missingRequiredFields} />
       <ResetButton />
     </Section>

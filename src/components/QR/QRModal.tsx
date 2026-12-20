@@ -35,9 +35,13 @@ export function QRModal(props: QRModalProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button disabled={props.disabled}>
-          <QrCode className="size-5" />
-          Commit
+        <Button
+          variant="secondary"
+          className="text-muted-foreground opacity-70"
+          disabled={props.disabled}
+        >
+          <QrCode className="size-4" />
+          Show QR Code
         </Button>
       </DialogTrigger>
       <DialogContent className="h-[95%]">
