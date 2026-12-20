@@ -9,7 +9,7 @@ At the top, and taking up most of the page, are form fields. These are the input
 Some of these fields are required, and others aren't. QRScout will refuse to let you submit the form until all of the required fields are filled out.
 
 ![The bottom of the QRScout homepage](../src/assets/images/main_screen_bottom.png)
-Down at the bottom of the page, there are the Commit and Reset Form buttons. The Commit button will generate a QR code of the form data that you filled out above, and display this onscreen to be scanned, alongside the text that is encoded in the QR code. The Reset Form button resets most of the form fields, so that it can be used again without havng to reload the page. It does not reset most of the Prematch column, as most of this data can be reused from match to match.
+Down at the bottom of the page, there are the Commit, Show QR Code and Reset Form buttons. The Commit button downloads the form data that you filled out above as a CSV file named after the team and match (for example `1306-M12.csv`). The first row holds the field codes and the second row holds the values, separated by commas whatever `delimiter` is set to. The greyed-out Show QR Code button below it generates a QR code of the same data, and displays it onscreen to be scanned, alongside the text that is encoded in the QR code. The Reset Form button resets most of the form fields, so that it can be used again without havng to reload the page. It does not reset most of the Prematch column, as most of this data can be reused from match to match.
 
 There are also the Copy Column Names and Edit Config buttons. Clicking Copy Column Names will do what it suggests, and copy the names of each column to your clipboard. The Edit Config button leads you to the `config.json` editor. The three buttons beneath this are used to change from light to dark mode, and set the page to your system theme (the default).
 
@@ -75,7 +75,7 @@ The basic structure of the config.json file is as follows:
 
 `type`: One of "text", "number", "boolean", "range", "select", "counter", "multi-counter", "timer", "multi-select", "image", "action-tracker", "TBA-team-and-robot", or "TBA-match-number". Describes the type of input this is.
 
-`required`: a boolean indicating if this must be filled out before the QRCode is generated. If any field with this set to true is not filled out, QRScout will not generate a QRCode when the commit button is pressed.
+`required`: a boolean indicating if this must be filled out before the QRCode is generated. If any field with this set to true is not filled out, QRScout will not download a CSV or generate a QRCode when the commit or Show QR Code buttons are pressed.
 
 `code`: camelCase string with a unique name indicaing what this field is.
 
