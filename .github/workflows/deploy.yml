@@ -30,7 +30,7 @@ jobs:
       VITE_SHOW_HANDOFF: ${{ vars.VITE_SHOW_HANDOFF }}
       # Inlined into the public bundle at build time; use a read-only key.
       VITE_TBA_API_KEY: ${{ secrets.TBA_API_KEY }}
-      VITE_TBA_EVENT_KEY: ${{ secrets.TBA_EVENT_KEY }}
+      VITE_TBA_EVENT_KEY: ${{ vars.TBA_EVENT_KEY }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

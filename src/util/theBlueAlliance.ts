@@ -5,8 +5,8 @@ import { Result } from '../types/result';
 const TBA_API_BASE_URL = 'https://www.thebluealliance.com/api/v3';
 
 /**
- * Build-time settings, filled from the TBA_API_KEY and TBA_EVENT_KEY GitHub
- * secrets by the deploy workflow. Vite inlines them into the bundle, so
+ * Build-time settings, filled from the TBA_API_KEY GitHub secret and the
+ * TBA_EVENT_KEY repository variable by the deploy workflow. Vite inlines them into the bundle, so
  * anyone who can open the site can read them: use a dedicated read-only key.
  */
 const buildApiKey = import.meta.env.VITE_TBA_API_KEY?.trim() || undefined;
