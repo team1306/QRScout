@@ -12,4 +12,4 @@ Add the repository secret `TBA_API_KEY` (your [TBA read key](https://www.theblue
 
 Vite inlines these values into the published JavaScript, so anyone who opens the site can read the key. Use a dedicated read-only key made for this site, never one tied to other uses, and rotate it if it is abused. PR previews and local builds do not receive the secrets.
 
-If the secrets are not set, the app falls back to asking for a read key once per tab and picking the event from the team's events. Before handoff revoke the build key and remove both repository secrets, then audit remaining integrations and deploy keys.
+If they are not set, the app falls back to asking for a read key once per tab and picking the event from the team's events. Before handoff revoke the build key and remove both repository secrets, then audit remaining integrations and deploy keys.
