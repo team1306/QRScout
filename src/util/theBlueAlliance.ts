@@ -4,9 +4,23 @@ import { Result } from '../types/result';
 
 const TBA_API_BASE_URL = 'https://www.thebluealliance.com/api/v3';
 
-// Keep credentials out of static builds. Ask once per tab when schedules are used.
+/**
+ * Build-time settings, filled from the TBA_API_KEY GitHub secret and the
+ * TBA_EVENT_KEY repository variable by the deploy workflow. Vite inlines them into the bundle, so
+ * anyone who can open the site can read them: use a dedicated read-only key.
+ */
+const buildApiKey = import.meta.env.VITE_TBA_API_KEY?.trim() || undefined;
+const buildEventKey = import.meta.env.VITE_TBA_EVENT_KEY?.trim() || undefined;
+
+/** The event this deployment is set up for, e.g. `2026mnmi`, if configured. */
+export function getConfiguredEventKey() {
+  return buildEventKey;
+}
+
+// Without a build-time key, ask once per tab when schedules are used.
 let readKey: string | undefined;
 function getTBAApiKey() {
+  if (buildApiKey) return buildApiKey;
   if (!readKey) {
     readKey = window
       .prompt(
@@ -63,7 +77,7 @@ async function extractErrorMessage(response: Response): Promise<string> {
  */
 async function fetchTBAData<T>(endpoint: string): Promise<Result<T>> {
   try {
-    // Get API key from environment variable
+    // Build-time key if one is configured, otherwise the per-tab prompt
     const tbaApiKey = getTBAApiKey();
 
     if (!tbaApiKey) {
