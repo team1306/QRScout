@@ -67,12 +67,20 @@ export interface QRScoutState {
   fieldValues: { code: string; value: any }[];
   showQR: boolean;
   matchData?: MatchData[];
+  /**
+   * Bumped every time a different config is loaded. Form inputs keep their own
+   * local state, so they are keyed on this to be re-created (and pick up the
+   * new defaults) instead of showing stale values that no longer match the
+   * values in `fieldValues`.
+   */
+  configRevision: number;
 }
 
 const initialState: QRScoutState = {
   formData: getDefaultConfig(),
   fieldValues: generateFieldValues(getDefaultConfig()),
   showQR: false,
+  configRevision: 0,
 };
 
 export const useQRScoutState = createStore<QRScoutState>(
@@ -84,7 +92,11 @@ export const useQRScoutState = createStore<QRScoutState>(
 );
 
 export function resetToDefaultConfig() {
-  useQRScoutState.setState(initialState);
+  const { configRevision } = useQRScoutState.getState();
+  useQRScoutState.setState({
+    ...initialState,
+    configRevision: (configRevision ?? 0) + 1,
+  });
 }
 
 export async function fetchConfigFromURL(url: string): Promise<Result<void>> {
@@ -136,6 +148,7 @@ export function setFormData(config: Config) {
     ...oldState,
     fieldValues: newFieldValues,
     formData: config,
+    configRevision: (oldState.configRevision ?? 0) + 1,
   });
 }
 
