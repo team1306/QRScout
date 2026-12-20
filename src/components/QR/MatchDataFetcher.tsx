@@ -1,6 +1,10 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useQRScoutState, setMatchData } from '@/store/store';
-import { fetchTeamEvents, fetchEventMatches } from '@/util/theBlueAlliance';
+import {
+  fetchTeamEvents,
+  fetchEventMatches,
+  getConfiguredEventKey,
+} from '@/util/theBlueAlliance';
 import { EventData } from '@/types/eventData';
 import { EventSelectionDialog } from './EventSelectionDialog';
 import { Button } from '@/components/ui/button';
@@ -23,6 +27,42 @@ export function MatchDataFetcher({
   const [isEventDialogOpen, setIsEventDialogOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const formData = useQRScoutState(state => state.formData);
+  const matchData = useQRScoutState(state => state.matchData);
+  const configuredEventKey = getConfiguredEventKey();
+
+  // The deployment's event can change between builds. Drop a stored schedule
+  // from any other event so the form never assigns teams from the wrong one.
+  useEffect(() => {
+    if (
+      configuredEventKey &&
+      matchData?.some(match => match.event_key !== configuredEventKey)
+    ) {
+      setMatchData([]);
+    }
+  }, [configuredEventKey, matchData]);
+
+  const fetchConfiguredEvent = useCallback(async () => {
+    if (!configuredEventKey) return;
+    try {
+      setIsLoading(true);
+      const result = await fetchEventMatches(configuredEventKey);
+      if (!result.success) {
+        onError(result.error.message);
+        return;
+      }
+      if (result.data.length === 0) {
+        onError('No match data available for this event yet');
+        return;
+      }
+      setMatchData(result.data);
+    } catch (error) {
+      onError(
+        'Failed to fetch match data. Please check your internet connection.',
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, [configuredEventKey, onError]);
 
   const fetchEvents = useCallback(async () => {
     try {
@@ -86,7 +126,7 @@ export function MatchDataFetcher({
 
       <Button
         variant="secondary"
-        onClick={fetchEvents}
+        onClick={configuredEventKey ? fetchConfiguredEvent : fetchEvents}
         className={className}
         disabled={isLoading}
       >

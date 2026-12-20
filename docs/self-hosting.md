@@ -8,4 +8,8 @@ Verify the manifest, schema, app icons and offline reload at the intended URL. K
 
 ## Optional schedule lookup
 
-At the first schedule request enter your own [TBA read key](https://www.thebluealliance.com/account) on a trusted deployment. It stays in memory until reload or tab close. Cancel to scout manually. Do not embed credentials in the build, public configuration or PRs. Before handoff revoke the previous build key, remove the TBA_API_KEY repository secret and audit remaining integrations and deploy keys.
+Add the repository secrets `TBA_API_KEY` (your [TBA read key](https://www.thebluealliance.com/account)) and `TBA_EVENT_KEY` (an event key such as `2026mnmi`) under Settings, Secrets and variables, Actions. The deploy workflow passes them to the build as `VITE_TBA_API_KEY` and `VITE_TBA_EVENT_KEY`. With both set, **Prefill Match Data** loads that event's schedule directly, which powers automatic team selection from the assigned station. To change events, update `TBA_EVENT_KEY` and re-run the deploy workflow. A schedule saved from a different event is discarded on the next load.
+
+Vite inlines these values into the published JavaScript, so anyone who opens the site can read the key. Use a dedicated read-only key made for this site, never one tied to other uses, and rotate it if it is abused. PR previews and local builds do not receive the secrets.
+
+If the secrets are not set, the app falls back to asking for a read key once per tab and picking the event from the team's events. Before handoff revoke the build key and remove both repository secrets, then audit remaining integrations and deploy keys.
