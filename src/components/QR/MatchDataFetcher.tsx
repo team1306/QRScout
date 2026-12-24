@@ -43,6 +43,7 @@ export function MatchDataFetcher({
 
   const fetchConfiguredEvent = useCallback(async () => {
     if (!configuredEventKey) return;
+    onError('');
     try {
       setIsLoading(true);
       const result = await fetchEventMatches(configuredEventKey);
@@ -65,6 +66,7 @@ export function MatchDataFetcher({
   }, [configuredEventKey, onError]);
 
   const fetchEvents = useCallback(async () => {
+    onError('');
     try {
       setIsLoading(true);
       const teamNumber = formData.teamNumber;

@@ -10,7 +10,7 @@ Scout an FRC match on a phone or tablet and scan the result into a spreadsheet. 
 2. Try the default form or use **Upload Config** with your team's JSON file. Use **Copy Column Names** to prepare a blank sheet.
 3. Enter a practice match, fill the required fields and tap **Commit** to download the match as a CSV file. To use a QR code instead, tap **Show QR Code** and scan it into the first cell of an empty row. With the default tab separator, check that each value lands under the expected heading.
 4. Confirm the row arrived before you reset the form. Check which pre-match values carried over.
-5. Before an event, reload offline and repeat the scan on every device. Save a separate copy of the configuration. It does not contain match results.
+5. Before an event, open the app with a connection on every device and wait for **Ready to use offline** at the bottom of the page. Then turn off the network, reload and repeat the scan. Save a separate copy of the configuration. It does not contain match results. If an update banner appears, accept it between matches, since updating clears the form.
 
 ## Help improve QRScout
 

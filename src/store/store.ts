@@ -100,6 +100,12 @@ export function resetToDefaultConfig() {
 }
 
 export async function fetchConfigFromURL(url: string): Promise<Result<void>> {
+  if (!navigator.onLine) {
+    return {
+      success: false,
+      error: new Error('You are offline. Use Upload Config instead.'),
+    };
+  }
   try {
     const response = await fetch(url);
     if (!response.ok) {
