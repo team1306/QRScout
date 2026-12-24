@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
-import Editor, { useMonaco } from '@monaco-editor/react';
+import { jsonDefaults } from '@/pwa/monaco';
+import Editor from '@monaco-editor/react';
 import { Menu, Save } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import schema from '../assets/schema.json';
@@ -50,13 +51,12 @@ function downloadConfig(formData: Config) {
   download('QRScout_config.json', JSON.stringify(configDownload));
 }
 
-type ConfigEditorProps = {
+export type ConfigEditorProps = {
   onCancel?: () => void;
   onSave?: (config: string, warnCount: number) => void;
 };
 
 export function ConfigEditor(props: ConfigEditorProps) {
-  const monaco = useMonaco();
   const formData = useQRScoutState(state => state.formData);
   const config = useMemo(() => getConfig(), [formData]);
   const [currentConfigText, setCurrentConfigText] = useState<string>(
@@ -73,7 +73,7 @@ export function ConfigEditor(props: ConfigEditorProps) {
   }, [config]);
 
   useEffect(() => {
-    monaco?.json?.jsonDefaults?.setDiagnosticsOptions({
+    jsonDefaults.setDiagnosticsOptions({
       validate: true,
       schemas: [
         {
@@ -83,7 +83,7 @@ export function ConfigEditor(props: ConfigEditorProps) {
         },
       ],
     });
-  }, [monaco]);
+  }, []);
 
   const handleUploadClick = useCallback(() => {
     fileInputRef.current?.click();

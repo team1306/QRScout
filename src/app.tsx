@@ -4,6 +4,7 @@ import { Sections } from './components/Sections';
 import { CommitAndResetSection } from './components/Sections/CommitAndResetSection/CommitAndResetSection';
 import { ConfigSection } from './components/Sections/ConfigSection';
 import { ThemeProvider } from './components/ThemeProvider';
+import { PwaStatus } from './pwa/PwaStatus';
 import { useQRScoutState } from './store/store';
 
 import { FloatingFormValue } from './components/FloatingFormValue';
@@ -28,6 +29,7 @@ export function App() {
           </form>
         </main>
         <Footer />
+        <PwaStatus />
       </div>
     </ThemeProvider>
   );

@@ -76,6 +76,16 @@ async function extractErrorMessage(response: Response): Promise<string> {
  * Base function to fetch data from The Blue Alliance API
  */
 async function fetchTBAData<T>(endpoint: string): Promise<Result<T>> {
+  // Check first so we do not ask for a key that cannot be used.
+  if (!navigator.onLine) {
+    return {
+      success: false,
+      error: new Error(
+        'You are offline. A schedule already on this device still works; otherwise enter match and team numbers by hand.',
+      ),
+    };
+  }
+
   try {
     // Build-time key if one is configured, otherwise the per-tab prompt
     const tbaApiKey = getTBAApiKey();

@@ -1,4 +1,4 @@
-import { ConfigEditor } from '@/components/ConfigEditor';
+import type { ConfigEditorProps } from '@/components/ConfigEditor';
 import { ActionTrackerInputData } from '@/components/inputs/BaseInputProps';
 import { MatchDataFetcher } from '@/components/QR';
 import { Button } from '@/components/ui/button';
@@ -11,9 +11,25 @@ import {
 } from '@/components/ui/sheet';
 import { setConfig, useQRScoutState } from '@/store/store';
 import { Copy, Edit2 } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Section } from '../../core/Section';
 import { ThemeSelector } from './ThemeSelector';
+
+// Loaded on demand so the editor does not slow down opening the form. The
+// service worker precaches it, so this also works offline.
+const ConfigEditor = lazy(() =>
+  import('@/components/ConfigEditor')
+    .then(module => ({ default: module.ConfigEditor }))
+    .catch(() => ({ default: EditorUnavailable })),
+);
+
+function EditorUnavailable(_: ConfigEditorProps) {
+  return (
+    <p className="p-4">
+      The editor could not be loaded. Reconnect and reload the page.
+    </p>
+  );
+}
 
 /**
  * Extracts a short phase name from a field title or section name.
@@ -60,7 +76,9 @@ export function ConfigSection() {
     <Section>
       <div className="flex flex-col justify-center items-center gap-4 w-full max-w-full">
         {error && (
-          <div className="bg-red-100 text-red-800 p-2 rounded-lg w-full">{error}</div>
+          <div className="bg-red-100 text-red-800 p-2 rounded-lg w-full">
+            {error}
+          </div>
         )}
         <Button
           variant="secondary"
@@ -72,18 +90,20 @@ export function ConfigSection() {
           className="text-xs sm:text-sm w-full max-w-[200px]"
         >
           <Copy className="h-5 w-5 flex-shrink-0" />
-          <span className="overflow-hidden text-ellipsis">Copy Column Names</span>
+          <span className="overflow-hidden text-ellipsis">
+            Copy Column Names
+          </span>
         </Button>
-        
+
         {/* Self-contained match data fetcher button */}
-        <MatchDataFetcher 
+        <MatchDataFetcher
           onError={setError}
           className="text-xs sm:text-sm w-full max-w-[200px]"
         />
-        
+
         <Sheet open={showEditor} onOpenChange={setShowEditor}>
           <SheetTrigger asChild>
-            <Button 
+            <Button
               variant="secondary"
               className="text-xs sm:text-sm w-full max-w-[200px]"
             >
@@ -95,25 +115,27 @@ export function ConfigSection() {
             <SheetHeader>
               <SheetTitle>Edit Config</SheetTitle>
             </SheetHeader>
-            <ConfigEditor
-              onCancel={() => setShowEditor(false)}
-              onSave={(configString, warnCount) => {
-                if (warnCount > 0) {
-                  let proceed = window.confirm(
-                    'Warning: config file has ' +
-                      warnCount +
-                      ' warnings. Check for invalid fields, which will not save. Save anyways?',
-                  );
-                  if (proceed) {
+            <Suspense fallback={<p className="p-4">Loading editor…</p>}>
+              <ConfigEditor
+                onCancel={() => setShowEditor(false)}
+                onSave={(configString, warnCount) => {
+                  if (warnCount > 0) {
+                    let proceed = window.confirm(
+                      'Warning: config file has ' +
+                        warnCount +
+                        ' warnings. Check for invalid fields, which will not save. Save anyways?',
+                    );
+                    if (proceed) {
+                      setConfig(configString);
+                      setShowEditor(false);
+                    }
+                  } else {
                     setConfig(configString);
                     setShowEditor(false);
                   }
-                } else {
-                  setConfig(configString);
-                  setShowEditor(false);
-                }
-              }}
-            />
+                }}
+              />
+            </Suspense>
           </SheetContent>
         </Sheet>
         <ThemeSelector />
